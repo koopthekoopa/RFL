@@ -1,0 +1,11 @@
+type: DOL
+
+name: 'main'
+
+object_base: 'orig/RSPE01_01'
+object: 'sys/main.dol'
+
+symbols: 'config/20070609_REL/symbols.txt'
+splits: 'config/20070609_REL/splits.txt'
+
+fill_gaps: false

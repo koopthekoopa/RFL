@@ -273,7 +273,11 @@ static RFLErrcode saveDatabase_(RFLSimpleCB cb, RFLiOpenType type) {
 }
 
 RFLErrcode RFLiSaveDatabaseAsync(RFLSimpleCB cb) {
+#if RFL_BUILD > 20080000
     return saveDatabase_(cb, RFLiOpenType_Single);
+#else
+    return saveDatabase_(cb, RFLiOpenType_Opened);
+#endif
 }
 
 RFLErrcode RFLiSaveOpenedDatabaseAsync(RFLSimpleCB cb) {

@@ -31,6 +31,9 @@ DEFAULT_VERSION = 0
 VERSIONS = [
     "20080306_DBG",  # 0
     "20080306_REL",  # 1
+    "20080218_REL",  # 2
+    "20070609_REL",  # 3
+    "20061007_REL",  # 4
 ]
 
 parser = argparse.ArgumentParser()
@@ -165,7 +168,7 @@ config.sjiswrap_tag = "v1.2.2"
 config.wibo_tag = "1.0.3"
 
 # Project
-config.config_path = Path("config") / config.version / "config.json"
+config.config_path = Path("config") / config.version / "config.yml"
 config.check_sha_path = Path("config") / config.version / "build.sha1"
 config.asflags = [
     "-mgekko",
@@ -205,6 +208,7 @@ cflags_base = [
     "-i include/context_sdk",
     "-i include/context_std",
     "-enc SJIS",
+    "-DRFL_BUILD=" + config.version[:8],
     '-pragma "cats off"',
     '-pragma "warn_notinlined off"'
 ]

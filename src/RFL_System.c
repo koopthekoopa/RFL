@@ -17,6 +17,8 @@ SDKDefineVersionDebug(RFL, "Mar  6 2008", "17:40:04", "17:39:52");
 SDKDefineVersion(RFL, "Feb 18 2008", "09:37:42");
 #elif RFL_BUILD == 20070609
 SDKDefineVersion(RFL, "Jun  9 2007", "17:25:33");
+#elif RFL_BUILD < 20070000
+#define NO_VERSION_SUPPLIED
 #else
 #error "Unsupported version! Check RFLi_LibConfig.h"
 #endif  // RFL_BUILD
@@ -59,7 +61,9 @@ RFLErrcode RFLInitResAsync(void* workBuffer, void* resBuffer, u32 resSize, BOOL 
         if (RFLiGetManager() == NULL) {
             // Start to initialize!
 
+#ifndef NO_VERSION_SUPPLIED
             OSRegisterVersion(GetVersion(RFL));
+#endif
 
             // Initialize work buffer
             {

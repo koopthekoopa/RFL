@@ -54,7 +54,7 @@ RFLErrcode RFLiSetOfficial2NWC24Msg(NWC24MsgObj* obj, RFLCharData* charData, u16
         data.localonly = TRUE;
     }
 
-    data.favorite = 0;
+    data.favorite = FALSE;
 
     memcpy(charData, &data, sizeof(RFLCharData));
 
@@ -90,7 +90,8 @@ RFLErrcode RFLCommitNWC24Msg(NWC24MsgObj* obj, u16 index) {
         data.localonly = TRUE;
     }
 
-    data.favorite = 0;
+#if RFL_BUILD > 20070000
+    data.favorite = FALSE;
 
     err2 = NWC24SetMsgFaceData(obj, (const u8*)&data);
     if (err2 != NWC24_OK) {
@@ -98,6 +99,9 @@ RFLErrcode RFLCommitNWC24Msg(NWC24MsgObj* obj, u16 index) {
         RFLiGetManager()->mLastReason = err2;
         return RFLErrcode_NWC24Fail;
     }
+#else
+    memcpy(obj, (const u8*)&data, sizeof(RFLiCharData));
+#endif
 
     err2 = NWC24CommitMsg(obj);
     if (err2 != NWC24_OK) {

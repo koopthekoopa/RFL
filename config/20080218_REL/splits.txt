@@ -1,0 +1,110 @@
+Sections:
+	.bss        type:bss align:4
+	.init       type:code align:4
+	extab       type:rodata align:32
+	extabindex  type:rodata align:16
+	.text       type:code align:4
+	.ctors      type:rodata align:4
+	.dtors      type:rodata align:16
+	.rodata     type:rodata align:16
+	.data       type:data align:16
+	.sdata2     type:rodata align:16
+	.sbss2      type:bss align:16
+	.sdata      type:data align:16
+	.sbss       type:bss align:16
+
+RFL_System.c:
+	extab       start:0x813307E0 end:0x81330818
+	extabindex  start:0x81331560 end:0x813315B4
+	.text       start:0x814DA45C end:0x814DAF9C
+	.data       start:0x8166E9A8 end:0x8166EA00
+	.sdata      start:0x81697D78 end:0x81697D80
+	.sbss       start:0x81698EA8 end:0x81698EB8
+
+RFL_NANDLoader.c:
+	extab       start:0x81330818 end:0x81330898
+	extabindex  start:0x813315B4 end:0x81331674
+	.text       start:0x814DAF9C end:0x814DBFC8
+	.rodata     start:0x8161D1B8 end:0x8161D248
+	.data       start:0x8166EA00 end:0x8166EA20
+	.sdata      start:0x81697D80 end:0x81697D88
+
+RFL_NANDAccess.c:
+	extab       start:0x81330898 end:0x81330970
+	extabindex  start:0x81331674 end:0x813317B8
+	.text       start:0x814DBFC8 end:0x814DF45C
+	.data       start:0x8166EA20 end:0x8166EA90
+	.sdata2     start:0x81695068 end:0x81695070
+	.sbss2      start:0x81695FF8 end:0x81696000
+	.sdata      start:0x81697D88 end:0x81697D98
+
+RFL_Model.c:
+	extab       start:0x81330970 end:0x813309C0
+	extabindex  start:0x813317B8 end:0x81331830
+	.text       start:0x814DF45C end:0x814E12C8
+	.rodata     start:0x8161D248 end:0x8161D358
+	.data       start:0x8166EA90 end:0x8166EAA0
+	.sdata2     start:0x81695070 end:0x816950B0
+
+RFL_MakeTex.c:
+	extab       start:0x813309C0 end:0x81330A00
+	extabindex  start:0x81331830 end:0x81331890
+	.text       start:0x814E12C8 end:0x814E3B64
+	.rodata     start:0x8161D358 end:0x8161D418
+	.sdata2     start:0x816950B0 end:0x81695170
+
+RFL_Icon.c:
+	extab       start:0x81330A00 end:0x81330A18
+	extabindex  start:0x81331890 end:0x813318B4
+	.text       start:0x814E3B64 end:0x814E4158
+	.rodata     start:0x8161D418 end:0x8161D458
+	.sdata2     start:0x81695170 end:0x816951B0
+
+RFL_HiddenDatabase.c:
+	extab       start:0x81330A18 end:0x81330AA0
+	extabindex  start:0x813318B4 end:0x81331980
+	.text       start:0x814E4158 end:0x814E4E74
+
+RFL_Database.c:
+	extab       start:0x81330AA0 end:0x81330BB0
+	extabindex  start:0x81331980 end:0x81331B18
+	.text       start:0x814E4E74 end:0x814E6BC8
+	.sdata2     start:0x816951B0 end:0x816951B8
+
+RFL_Controller.c:
+	extab       start:0x81330BB0 end:0x81330BC0
+	extabindex  start:0x81331B18 end:0x81331B30
+	.text       start:0x814E6BC8 end:0x814E6E64
+
+RFL_MiddleDatabase.c:
+	extab       start:0x81330BC0 end:0x81330C10
+	extabindex  start:0x81331B30 end:0x81331BA8
+	.text       start:0x814E6E64 end:0x814E7CA4
+
+RFL_MakeRandomFace.c:
+	extab       start:0x81330C10 end:0x81330C30
+	extabindex  start:0x81331BA8 end:0x81331BD8
+	.text       start:0x814E7CA4 end:0x814E8A7C
+	.rodata     start:0x8161D458 end:0x8161DEB0
+	.data       start:0x8166EAA0 end:0x8166F0F0
+
+RFL_DefaultDatabase.c:
+	.text       start:0x814E8A7C end:0x814E8A94
+	.rodata     start:0x8161DEB0 end:0x8161E070
+
+RFL_DataUtility.c:
+	extab       start:0x81330C30 end:0x81330C58
+	extabindex  start:0x81331BD8 end:0x81331C14
+	.text       start:0x814E8A94 end:0x814E9358
+	.rodata     start:0x8161E070 end:0x8161E080
+
+RFL_NWC24.c:
+	extab       start:0x81330C58 end:0x81330C78
+	extabindex  start:0x81331C14 end:0x81331C44
+	.text       start:0x814E9358 end:0x814E9F08
+	.data       start:0x8166F0F0 end:0x8166F2C8
+
+RFL_Format.c:
+	extab       start:0x81330C78 end:0x81330CC8
+	extabindex  start:0x81331C44 end:0x81331CBC
+	.text       start:0x814E9F08 end:0x814EA448

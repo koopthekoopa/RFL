@@ -4,7 +4,6 @@
 #include <RFL_Types.h>
 #include <internal/RFLi_Types.h>
 
-
 #include <revolution/nwc24.h>
 
 #ifdef __cplusplus

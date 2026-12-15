@@ -52,7 +52,9 @@ typedef struct NANDCommandBlock {
     u32 workBlocks;             // 0xAC
     u32 workInodes;             // 0xB0
     const s8** dir;             // 0xB4
-    int simpleFlag;             // 0xB8
+#if RFL_BUILD > 20080000
+    int simpleFlag;  // 0xB8
+#endif
 } NANDCommandBlock;
 
 typedef void (*NANDCallback)(s32 result, NANDCommandBlock* block);
@@ -130,7 +132,8 @@ void* NANDGetUserData(NANDCommandBlock* block);
 s32 NANDPrivateCreateAsync(const char* path, u8 perm, u8 attr, NANDCallback callback, NANDCommandBlock* block);
 
 s32 NANDPrivateOpen(const char* path, NANDFileInfo* info, u8 accType);
-s32 NANDPrivateSafeOpenAsync(const char* path, NANDFileInfo* info, u8 accType, void* buffer, u32 length, NANDCallback callback, NANDCommandBlock* block);
+s32 NANDPrivateSafeOpenAsync(const char* path, NANDFileInfo* info, u8 accType, void* buffer, u32 length, NANDCallback callback,
+                             NANDCommandBlock* block);
 
 s32 NANDPrivateDeleteAsync(const char* path, NANDCallback callback, NANDCommandBlock* block);
 

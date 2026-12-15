@@ -1,0 +1,8 @@
+type: AR
+
+name: 'main'
+
+object_base: 'orig/SC5PGN'
+objects: ['build/libs/Release/RVLFaceLib.a']
+
+splits: 'config/20080306_REL/splits.txt'

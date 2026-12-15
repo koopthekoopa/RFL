@@ -1526,14 +1526,14 @@ def generate_build_ninja(
     ###
     # Split DOL
     ###
-    split_ar = config.tools_dir / "split_ar.py"
+    split_new = config.tools_dir / "split_new.py"
     build_config_path = build_path / "config.json"
     dtk_version = str(config.dtk_tag)[1:]
     n.comment("Split DOL into relocatable objects")
     n.rule(
         name="split",
         #command=f"{dtk} dol split $in $out_dir",
-        command=f"$python {split_ar} --dtk-version {dtk_version} --dtk {dtk} --output $out_dir $in",
+        command=f"$python {split_new} --dtk-version {dtk_version} --dtk {dtk} --output $out_dir $in",
         description="SPLIT $in",
         depfile="$out_dir/dep",
         deps="gcc",

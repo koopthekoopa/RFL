@@ -17,7 +17,9 @@ extern "C" {
     20080218
     20080306 (used)
 */
-#define RFL_BUILD   20080306
+//#ifndef RFL_BUILD
+//#define RFL_BUILD   20080306
+//#endif
 
 /* CONFIGURATIONS
     RFL_USE_ICON_CALLBACK - Enable callback after drawing icon

@@ -1,0 +1,13 @@
+type: DOL
+
+name: 'main'
+
+object_base: 'orig/IPL43U'
+object: '00000008.app'
+
+hash: 26116613f624061ba99c8d1a299aaa6efa85670d
+
+symbols: 'config/20080218_REL/symbols.txt'
+splits: 'config/20080218_REL/splits.txt'
+
+fill_gaps: false
