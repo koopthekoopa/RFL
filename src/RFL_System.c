@@ -11,12 +11,16 @@
 
 #include <string.h>
 
+#pragma sym on
+
 #if RFL_BUILD == 20080306
 SDKDefineVersionDebug(RFL, "Mar  6 2008", "17:40:04", "17:39:52");
 #elif RFL_BUILD == 20080218
 SDKDefineVersion(RFL, "Feb 18 2008", "09:37:42");
 #elif RFL_BUILD == 20070609
 SDKDefineVersion(RFL, "Jun  9 2007", "17:25:33");
+#elif RFL_BUILD == 20100129
+SDKDefineVersion(RFL, "Jan 29 2010", "17:25:33");
 #elif RFL_BUILD < 20070000
 #define NO_VERSION_SUPPLIED
 #else

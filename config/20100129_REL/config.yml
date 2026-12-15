@@ -1,0 +1,14 @@
+type: DOL
+
+name: 'main'
+
+object_base: 'orig/FCYJ01'
+object: '00000001.app:nlzss'
+
+hash: 7fd94966ac02d929e962a0486cd552f53da38be3
+
+symbols: 'config/20100129_REL/symbols.txt'
+splits: 'config/20100129_REL/splits.txt'
+
+fill_gaps: false
+symbols_known: true

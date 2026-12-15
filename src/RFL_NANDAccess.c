@@ -114,8 +114,8 @@ void RFLiEndWorkingReason(RFLErrcode errcode, s32 reason) {
             (void)0;  // match hack
             break;
         }
-        case RFLErrcode_Busy:
-        case RFLErrcode_Success: {
+        case RFLErrcode_Success:
+        case RFLErrcode_Busy: {
             b = OSDisableInterrupts();
 
             RFLiSetWorking(FALSE);

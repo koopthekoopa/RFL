@@ -5,7 +5,6 @@
 #include <internal/RFLi_Debug.h>
 #include <internal/RFLi_Types.h>
 
-
 #include <RFL_Model.h>
 
 #include <revolution/gx/GXStruct.h>
@@ -152,10 +151,14 @@ void RFLiInitTexRes(GXTexObj* texObj, RFLiPartsShpTex parts, u16 index, void* bu
 
 void RFLiTransformCoordinate(s16* to, const s16* from);
 
+#ifndef RFL_COORDINATE_PART_OF_MANAGER
 inline void RFLiSetCoordinateData(const RFLiCoordinateData* data) {
     RFLi_ASSERTLINE_NULL(data, 281);
     coordinateData = *data;
 }
+#else
+void RFLiSetCoordinateData(const RFLiCoordinateData* data);
+#endif
 
 static inline RFLiCoordinateData* RFLiGetCoordinateData() {
     return &coordinateData;

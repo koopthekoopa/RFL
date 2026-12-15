@@ -35,7 +35,11 @@
 #define NUM_VTX_TXC(size) ((size) / (VTX_COORD_SIZE * VTX_COORDS_IN_TXC))
 #define SIZE_VTX_TXC(count) (((count) * VTX_COORD_SIZE) * VTX_COORDS_IN_TXC)
 
+#ifndef RFL_COORDINATE_PART_OF_MANAGER
 RFLiCoordinateData coordinateData = {1, 2, 0, FALSE, FALSE, FALSE};
+#else
+#define coordinateData (RFLiGetManager()->mCoordinateData)
+#endif
 
 // clang-format off
 const RFLDrawCoreSetting cDefaultDrawCoreSetting2Tev = {
@@ -1326,3 +1330,10 @@ void RFLSetModelDrawDoneCallback(RFLSimpleCB cb) {
     RFLiGetManager()->mCreateModelCB = cb;
 }
 #endif  // RFL_USE_MODEL_CALLBACK
+
+#ifdef RFL_COORDINATE_PART_OF_MANAGER
+void RFLiSetCoordinateData(const RFLiCoordinateData* data) {
+    RFLi_ASSERTLINE_NULL(data, 281);
+    RFLiGetManager()->mCoordinateData = *data;
+}
+#endif

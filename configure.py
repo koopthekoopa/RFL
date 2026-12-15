@@ -34,6 +34,7 @@ VERSIONS = [
     "20080218_REL",  # 2
     "20070609_REL",  # 3
     "20061007_REL",  # 4
+    "20100129_REL",  # 5
 ]
 
 parser = argparse.ArgumentParser()
@@ -260,7 +261,7 @@ config.warn_missing_source = True
 config.libs = [
     {
         "lib": "RVLFaceLib",
-        "mw_version": "GC/3.0a5.2",
+        "mw_version": "Wii/1.1" if config.version[:4] == "2010" else "GC/3.0a5.2",
         "cflags": cflags_use,
         "progress_category": "main",
         "objects": [

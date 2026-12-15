@@ -11,6 +11,7 @@
 #include <internal/RFLi_NANDLoader.h>
 
 #include <internal/RFLi_Controller.h>
+#include <internal/RFLi_Model.h>
 
 #include <revolution/mem/heapCommon.h>
 
@@ -44,6 +45,11 @@ typedef struct {
     RFLiNANDAccessInfo mAccInfo[RFLiFileType_Max];  // 0x1B50
 
     RFLSimpleCB mSysCB;  // 0x1F10
+
+#ifdef RFL_COORDINATE_PART_OF_MANAGER
+    RFLiCoordinateData mCoordinateData;
+#endif
+
 #ifdef RFL_USE_ICON_CALLBACK
     RFLSimpleCB mDrawIconCB;  // 0x1F14
 #endif                        // RFL_USE_ICON_CALLBACK

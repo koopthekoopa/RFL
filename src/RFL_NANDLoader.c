@@ -89,8 +89,8 @@ static void loadResRead2ndcallback_() {
             offset++;
 
             switch (RFLiReadAsync(RFLiFileType_Resource, loader->mHeaderBuf2, scTmpSize2, loadResRead2ndcallback_, *offset)) {
-                case RFLErrcode_Busy:
-                case RFLErrcode_Success: {
+                case RFLErrcode_Success:
+                case RFLErrcode_Busy: {
                     break;
                 }
                 default: {
@@ -145,8 +145,8 @@ static void loadResRead1stcallback_() {
         loader->mReadCount = 0;
 
         switch (RFLiReadAsync(RFLiFileType_Resource, loader->mHeaderBuf2, scTmpSize2, loadResRead2ndcallback_, *offset)) {
-            case RFLErrcode_Busy:
-            case RFLErrcode_Success: {
+            case RFLErrcode_Success:
+            case RFLErrcode_Busy: {
                 break;
             }
             default: {
@@ -183,8 +183,8 @@ static void loadResGetlengthcallback_() {
             loader->mHeaderBuf1 = RFLiAlloc32(scTmpSize1);
 
             switch (RFLiReadAsync(RFLiFileType_Resource, loader->mHeaderBuf1, scTmpSize1, loadResRead1stcallback_, 0)) {
-                case RFLErrcode_Busy:
-                case RFLErrcode_Success: {
+                case RFLErrcode_Success:
+                case RFLErrcode_Busy: {
                     break;
                 }
                 default: {
@@ -207,8 +207,8 @@ static void loadResOpencallback_() {
         *store = 0;
 
         switch (RFLiGetLengthAsync(RFLiFileType_Resource, store, loadResGetlengthcallback_)) {
-            case RFLErrcode_Busy:
-            case RFLErrcode_Success: {
+            case RFLErrcode_Success:
+            case RFLErrcode_Busy: {
                 break;
             }
             default: {
