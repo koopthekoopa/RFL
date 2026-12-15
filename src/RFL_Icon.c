@@ -115,11 +115,10 @@ void RFLiMakeIcon(void* buf, const RFLiCharInfo* info, RFLExpression expression,
 
         aspect = (f32)setting->width / (f32)setting->height;
 
-        // TODO: Get the division to match.
         if (setting->width < setting->height) {
-            fovy = 2 * (/*(180.0f / (f32)M_PI)*/ 57.2957801818848f * atan2f(43.2f / aspect, 500.0f));
+            fovy = 2 * (57.2957801818848f /* 180.0f / PI */ * atan2f(43.2f / aspect, 500.0f));
         } else {
-            fovy = 2 * (/*(180.0f / (f32)M_PI)*/ 57.2957801818848f * atan2f(43.2f, 500.0f));
+            fovy = 2 * (57.2957801818848f /* 180.0f / PI */ * atan2f(43.2f, 500.0f));
         }
 
         MTXPerspective(projMtx, fovy, aspect, 500.0f, 700.0f);

@@ -59,8 +59,6 @@ extern "C" {
 #define RFLi_BEARD_SCALE_MAX 8
 #define RFLi_BEARD_Y_MAX 16
 
-/* MUSTACHE */
-
 /* GLASS */
 
 #define RFLi_GLASS_TYPE_MAX 8
